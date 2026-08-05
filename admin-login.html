@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - B2GO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body style="background-color: #f8f8f8;">
+    <div class="admin-login-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 class="logo-text" style="font-size: 32px; color: #000; margin-bottom: 10px;">B2GO</h1>
+            <p style="color: #666;">Admin Paneline Giriş</p>
+        </div>
+        
+        <form id="adminLoginForm">
+            <div class="admin-form-group">
+                <label>Kullanıcı Adı</label>
+                <input type="text" id="adminUser" class="admin-input" required>
+            </div>
+            <div class="admin-form-group">
+                <label>Şifre</label>
+                <input type="password" id="adminPass" class="admin-input" required>
+            </div>
+            <p id="loginError" style="color: #dc3545; font-size: 14px; display: none; margin-bottom: 15px;">Kullanıcı adı veya şifre hatalı!</p>
+            <button type="submit" class="admin-btn">Giriş Yap</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            
+            if (user === 'admin' && pass === 'admin123') {
+                sessionStorage.setItem('isAdminLoggedIn', 'true');
+                window.location.href = 'xdxdxd.html';
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

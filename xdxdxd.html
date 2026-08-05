@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - B2GO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <script>
+        // Check if logged in
+        if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+</head>
+<body class="admin-body">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo-text">B2GO</h1>
+                <p class="sidebar-subtitle">Yönetim Paneli</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#dashboard">Dashboard</a></li>
+                <li><a href="index.html" target="_blank">Siteyi Görüntüle</a></li>
+                <li><a href="#" onclick="logout()">Çıkış Yap</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="main-header">
+                <h2>Hoş Geldin, Admin</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openProductModal()">+ Yeni Ürün Ekle</button>
+                </div>
+            </header>
+
+            <!-- Stats Widgets -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Toplam Ürün</h3>
+                    <div class="stat-value" id="stat-total-products">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Toplam Marka</h3>
+                    <div class="stat-value" id="stat-total-brands">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Son İşlem</h3>
+                    <div class="stat-value" id="stat-last-action" style="font-size: 18px; color: var(--variant-title)">Bekliyor</div>
+                </div>
+            </div>
+
+            <!-- Content Area (Table) -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>Ürün Listesi</h3>
+                    <input type="text" id="adminSearchInput" class="admin-search" placeholder="Ürün veya Marka ara..." onkeyup="filterAdminProducts()">
+                </div>
+                <div class="table-responsive">
+                    <table class="modern-admin-table">
+                        <thead>
+                            <tr>
+                                <th>Görsel</th>
+                                <th>Ürün Adı</th>
+                                <th>Marka</th>
+                                <th>Kategori</th>
+
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTable">
+                            <!-- Products will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="admin-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Yeni Ürün Ekle</h3>
+                <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="prodId">
+                <div class="form-grid">
+                    <div class="form-column">
+                        <div class="admin-form-group">
+                            <label>Ürün Adı *</label>
+                            <input type="text" id="prodName" class="admin-input" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Marka *</label>
+                            <input type="text" id="prodBrand" class="admin-input" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Kategori *</label>
+                            <select id="prodCategory" class="admin-input" required style="padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit; font-size: 14px; width: 100%; box-sizing: border-box;">
+                                <option value="Tişört">Tişört</option>
+                                <option value="Sweatshirt">Sweatshirt</option>
+                                <option value="Hoodie">Hoodie</option>
+                                <option value="Eşofman">Eşofman</option>
+                                <option value="Şort">Şort</option>
+                                <option value="Pantolon">Pantolon</option>
+                                <option value="Ceket">Ceket</option>
+                                <option value="Ayakkabı">Ayakkabı</option>
+                                <option value="Aksesuar">Aksesuar</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label>Mevcut Bedenler</label>
+                            <div class="size-checkboxes" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px;">
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="XS"> XS</label>
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="S"> S</label>
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="M"> M</label>
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="L"> L</label>
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="XL"> XL</label>
+                                <label style="display:flex; align-items:center; gap:4px; font-weight:normal; cursor:pointer;"><input type="checkbox" name="prodSize" value="XXL"> XXL</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-column">
+                        <div class="admin-form-group">
+                            <label>Görsel URL(ler) * (Çoklu görsel için alt alta yapıştırın)</label>
+                            <textarea id="prodImage" class="admin-input" required placeholder="https://gorsel1.jpg&#10;https://gorsel2.jpg" rows="3" oninput="previewImage()" style="resize: vertical;"></textarea>
+                        </div>
+                        <div class="image-preview-box">
+                            <img id="imgPreview" src="" alt="Görsel Önizleme" style="display: none;">
+                            <span id="imgPlaceholderText">Önizleme Yok</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeProductModal()">İptal</button>
+                    <button type="submit" class="btn-primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initData(); // Ensure default products exist if empty
+            loadAdvancedAdminProducts();
+        });
+    </script>
+</body>
+</html>

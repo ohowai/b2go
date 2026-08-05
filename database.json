@@ -1,0 +1,78 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "DENIM TEARS SWEAT",
+      "brand": "Denim Tears",
+      "category": "Sweatshirt",
+      "image": "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/10b0cba3-51a1-4e7e-a466-8632780f72c1/1080/1775164476236.webp",
+      "images": [
+        "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/10b0cba3-51a1-4e7e-a466-8632780f72c1/1080/1775164476236.webp"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "DENIM TEARS HOODIE",
+      "brand": "Denim Tears",
+      "category": "Hoodie",
+      "image": "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/0f199a3a-bfa9-4e18-ba25-5a9f70ac7f6b/1080/1775164423471.webp",
+      "images": [
+        "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/0f199a3a-bfa9-4e18-ba25-5a9f70ac7f6b/1080/1775164423471.webp"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "CHROME HEARTS GÖZLÜK",
+      "brand": "Chrome Hearts",
+      "category": "Aksesuar",
+      "image": "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/ed6d6e4b-1b4e-4dbb-aee8-c1520bce9e3f/1080/1776987549577.webp",
+      "images": [
+        "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/ed6d6e4b-1b4e-4dbb-aee8-c1520bce9e3f/1080/1776987549577.webp"
+      ],
+      "sizes": [
+        "Standart Beden"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "HELLSTAR EŞOFMAN",
+      "brand": "Hellstar",
+      "category": "Eşofman",
+      "image": "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/d1c1b24b-7dfe-4cd8-ba90-b4d29e8d28f1/1080/1775164751773.webp",
+      "images": [
+        "https://cdn.myikas.com/images/729239c9-8131-4993-aac8-f9cd2918260b/d1c1b24b-7dfe-4cd8-ba90-b4d29e8d28f1/1080/1775164751773.webp"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "name": "sakso",
+      "brand": "asd",
+      "category": "Tişört",
+      "image": "https://media.discordapp.net/attachments/1534666113231753257/1534703619775922227/da6ece61-1229-4908-a647-77bb54eb7fd4.png?ex=6a7517a0&is=6a73c620&hm=67082b31a80a53ff4b64bd7c7aa05c2bb77e7e413dabfd6dfd1f71494afd0a6f&=&format=webp&quality=lossless",
+      "images": [
+        "https://media.discordapp.net/attachments/1534666113231753257/1534703619775922227/da6ece61-1229-4908-a647-77bb54eb7fd4.png?ex=6a7517a0&is=6a73c620&hm=67082b31a80a53ff4b64bd7c7aa05c2bb77e7e413dabfd6dfd1f71494afd0a6f&=&format=webp&quality=lossless"
+      ],
+      "sizes": [
+        "M"
+      ],
+      "id": 5
+    }
+  ]
+}
